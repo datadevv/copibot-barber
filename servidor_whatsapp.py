@@ -20,6 +20,11 @@ import requests
 app = Flask(__name__)
 LOCK = threading.Lock()
 
+
+@app.route("/")
+def home():
+    return "ok", 200
+
 EVOLUTION_URL = os.getenv("EVOLUTION_URL", "").rstrip("/")
 EVOLUTION_INSTANCE = os.getenv("EVOLUTION_INSTANCE", "")
 EVOLUTION_APIKEY = os.getenv("EVOLUTION_APIKEY", "")
